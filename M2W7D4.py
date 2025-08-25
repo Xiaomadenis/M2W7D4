@@ -1,0 +1,23 @@
+import sys
+import socket
+import random
+
+if len(sys.argv) != 4:
+    print("Usage: python esercizio.py <ip> <porta> <numero_pacchetti>") 
+    sys.exit(254)
+    
+ip = sys.argv[1]
+porta = sys.argv[2]
+npack = int(sys.argv[3])
+
+
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.connect((ip, int(porta)))
+
+for i in range(npack):
+    packet = random.randbytes(1024) # 1 KB packet
+    s.send(packet)
+    print(f"Inviato pacchetto {i+1}/{npack} a {ip}:{porta}")
+    
+s.close()
+print("Tutti i pacchetti sono stati inviati.")
